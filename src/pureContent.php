@@ -1201,7 +1201,7 @@ class highlightSearchTerms
 		
 		# Escape slashes to prevent PCRE errors as listed on www.php.net/pcre.pattern.syntax and ensure alignment with word boundaries
 		foreach ($searchWords as $index => $searchWord) {
-			if ($unicode) {$searchWord = html_entity_decode (preg_replace ("/%u([0-9a-f]{3,4})/i" . ($unicode ? 'u' : ''), "&#x\\1;", urldecode ($searchWord)), NULL, 'UTF-8');}	// UTF8-compliant version of urldecode
+			if ($unicode) {$searchWord = html_entity_decode (preg_replace ("/%u([0-9a-f]{3,4})/i" . ($unicode ? 'u' : ''), "&#x\\1;", urldecode ($searchWord)), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, 'UTF-8');}	// UTF8-compliant version of urldecode
 			$searchWords[$index] = preg_quote (trim ($searchWord), '/');
 		}
 		
