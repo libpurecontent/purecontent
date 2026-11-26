@@ -870,7 +870,7 @@ class pureContent {
 	
 	
 	# Function to load shortcodes; these may then be used by the client code calling shortcodeHandledContent () as below; the split between loading/use is so that code within a header can use them early
-	public static function loadShortcodes ($additionalDirectory = false)
+	public static function loadShortcodes ($additionalDirectory = false /* or array for multiple */)
 	{
 		# Do not attempt to load shortcode handling if the page is already in a Wordpress area; this avoids a crash within Wordpress of add_shortcode already being defined
 		if (isSet ($_SERVER['PURECONTENT_EDITING_WORDPRESS'])) {return;}
@@ -887,7 +887,10 @@ class pureContent {
 		$directories = array ();
 		$directories[] = $_SERVER['DOCUMENT_ROOT'] . '/sitetech/shortcodes/';
 		if ($additionalDirectory) {
-			$directories[] = $additionalDirectory;
+			$additionalDirectories = (is_array ($additionalDirectory) ? $additionalDirectory : array ($additionalDirectory));
+			foreach ($additionalDirectories as $additionalDirectory) {
+				$directories[] = $additionalDirectory;
+			}
 		}
 		
 		# Register supported shortcodes and their functions, by scanning the shortcodes directory and loading each; callback function code is not actually executed at this stage
